@@ -1,5 +1,5 @@
 
-This is a step-by-step walk through to get started with `pglistend`. 
+This is a step-by-step tutorial to get started with `pglistend`. 
 
 ### Install the package
 First of all, install `pglistend` globally in your system using [npm](https://www.npmjs.com/)
@@ -166,3 +166,6 @@ And you should see additional entries have been logged for the received notifica
 
 ![Additional logs](https://github.com/kabirbaidhya/pglistend/blob/master/misc/wiki/logs-following.png)
 
+Right now we're just testing this service by reading the logs but you may perform any actions in the listener scripts on receiving notifications from postgres.
+
+This was just a basic tutorial that would help you get started with this. More sophisticated tutorial with an example project using Node & socket.io for real time notification is coming soon. 
