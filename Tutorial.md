@@ -135,6 +135,34 @@ You can do that using
 $ sudo systemctl start pglistend
 ```
 
-### Test it
+### Testing the notifications
 As this is a background process we need to check the logs to make sure it is working as expected. 
+
+Now let's check the logs for this service. You can use `journalctl` for this. 
+```bash
+$ journalctl -f -u pglistend 
+```
+You'll see the following entries as we've just started the service. 
+
+![Initial log entries](https://github.com/kabirbaidhya/pglistend/blob/master/misc/wiki/logs-start.png)
+
+Now run the following sql `INSERT` statements from a different terminal on the database we've just created. 
+
+```sql
+INSERT INTO users(name, email) VALUES('Foo', 'foo@bar.com');
+INSERT INTO users(name, email) VALUES('Foo', 'foo@bar.com');
+```
+Now immediately go back to the terminal in which we're checking the logs. Now it should logs these notifications instantly. 
+
+![Instant notifications](https://github.com/kabirbaidhya/pglistend/blob/master/misc/wiki/logs-instantly.png)
+
+Again, try manipulating the data in the table using `UPDATE`, `DELETE` statements.
+
+```sql
+UPDATE users SET name = 'Test User' WHERE name = 'Foo';
+DELETE FROM users WHERE name = 'Bar';
+```
+And you should see additional entries have been logged for the received notifications.
+
+![Additional logs](https://github.com/kabirbaidhya/pglistend/blob/master/misc/wiki/logs-following.png)
 
