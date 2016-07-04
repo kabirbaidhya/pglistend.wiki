@@ -8,7 +8,7 @@ $ npm install -g pglistend
 ```
 
 ### Setup daemon
-Now setup the daemon using `pglisten`. Note that you need `sudo` access as it needs to register a new systemd daemon service your system.
+Now setup the daemon using `pglisten`. It will register systemd daemon service your system.
 ```bash
 $ sudo pglisten setup-daemon
 ```
@@ -17,13 +17,13 @@ You should see similar output:
 
 ![Setup Output](https://github.com/kabirbaidhya/pglistend/blob/master/misc/wiki/setup-output.png)
 
-The setup has just registered and enabled the daemon in your system and it will automatically be loaded by default when your system boots along with other services.
+The setup has just enabled the daemon in your system and it will automatically be loaded by default on system startup along with other services.
 
 But since you haven't configured it yet. It's not runnable right now. 
 
 
 ### Setup test database
-But before we configure it let's create a test database in postgresql.
+But before we configure it let's create a test database in postgresql to try out the `LISTEN/NOTIFY` thing.
 
 ```sql
 CREATE DATABASE test_pglistend;
