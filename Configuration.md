@@ -25,7 +25,8 @@ scripts:
 * **channels** is a list of postgres channel names to `LISTEN` to
 * **scripts** is a list of listener scripts that registers callbacks/handlers for the channels we're listening to. You can define here what actions are to be carried out when notification is received for any of the channels. 
 
-NOTE: Every time you alter/modify the configuration parameter you need to `restart` the daemon: 
+**NOTE: Every time you alter the configuration you need to reload the daemon using:**
+
 ```bash
 sudo systemctl restart pglistend
 ```
