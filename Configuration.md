@@ -23,6 +23,23 @@ scripts:
 * **channels** is a list of postgres channel names to `LISTEN` to
 * **scripts** is a list of listener scripts that registers callbacks/handlers for the channels we're listening to. You can define here what actions are to be carried out when notification is received for any of the channels. 
 
+To register a new listener script you can create a new javascript file like this:
+
+```javascript
+module.exports = {
+    // Register a handler function on a channel that should be triggered
+    // whenever any notification is received on that channel from 
+    // postgres using `NOTIFY`.
+    'channel_1': function(payload) {
+        // Do something
+    },
+
+    'channel_2': function(payload) {
+        // Do something else
+    }
+};
+```
+
 **NOTE: Every time you alter the configuration you need to reload the daemon using:**
 
 ```bash
