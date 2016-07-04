@@ -40,7 +40,7 @@ module.exports = {
     }
 };
 ```
-You can save this script where ever you want. But you need to add a new entry in the config yml file under the `scripts` like this: 
+Now you need to add this entry in the config yml file under the `scripts` like this: 
 
 ```yml
 # list of listener scripts (javascript)
