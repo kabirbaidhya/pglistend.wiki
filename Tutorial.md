@@ -3,12 +3,12 @@ This is a step-by-step walk through to get started with `pglistend`.
 
 First of all, install `pglistend` globally in your system using [npm](https://www.npmjs.com/)
 ```bash
-npm install -g pglistend
+$ npm install -g pglistend
 ```
 
 Now setup the daemon using `pglisten`. Note that you need `sudo` access as it needs to register a new systemd daemon service your system.
 ```bash
-sudo pglisten setup-daemon
+$ sudo pglisten setup-daemon
 ```
 
 You should see similar output: 
@@ -121,4 +121,54 @@ CREATE TRIGGER users_delete AFTER DELETE ON users FOR EACH ROW EXECUTE PROCEDURE
 
 Now we have setup a test database to fire `NOTIFY` messages everytime data is updated in the database. 
 Let's configure `pglistend` to use this database and listen to the channel we've just created. 
+
+### Configuring pglistend
+
+Let's create a listener script in which we'll register handlers the channels we are listening to. 
+Above we have sent the notifications to channel `update` so we'll register a callback for this channel now.
+For now we are just doing a `console.log` whenever we receive a notification.
+
+```javascript
+module.exports = {
+    // Handler for the channel 'update'
+    'update': function(payload) {
+        console.log('Invoked with payload', payload);
+    }
+};
+```
+
+Save this file where ever you want. Here I'll save it to `/home/kabir/test-listener.js`.
+
+Now open the config file `/etc/pglistend/config.yml` and update the parameters:
+
+```yml
+# postgresql connection
+connection:
+    user: 'YOUR_USERNAME'
+    password: 'YOUR_PASSWORD'
+    database: 'test_pglistend'
+    port: 5432
+    max: 10
+
+# channels to LISTEN to
+channels: [update]
+
+# list of listener scripts
+scripts:
+    - /etc/pglistend/listener.js
+    # Our listener script file
+    - /home/kabir/test-listener.js
+```
+
+Make sure you've replaced the `YOUR_USERNAME` & `YOUR_PASSWORD` with your credentials. 
+And also update the full path to the listener script that we've just created under `scripts`.
+
+Now that've configured every thing it's time to start the daemon.
+
+You can do that using
+```bash
+$ sudo systemctl start pglistend
+```
+
+As this is a background process we need to check the logs to make sure it is working as expected. 
 
