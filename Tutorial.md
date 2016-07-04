@@ -1,5 +1,4 @@
-
-This is a step-by-step tutorial to get started with `pglistend`. 
+This is a simple tutorial that will help you get started with `pglistend`.
 
 ### Install the package
 First of all, install `pglistend` globally in your system using [npm](https://www.npmjs.com/)
