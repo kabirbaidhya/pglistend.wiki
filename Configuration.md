@@ -1,4 +1,4 @@
-## Configuration file
+### Configuration file
 The configuration is loaded from `/etc/pglistend/config.yml` file which looks like this: 
 
 ```yml
@@ -24,7 +24,7 @@ scripts:
 * **channels** is a list of postgres channel names to `LISTEN` to
 * **scripts** is a list of listener scripts that registers callbacks/handlers for the channels we're listening to. You can define here what actions are to be carried out when notification is received for any of the channels. 
 
-## Listener scripts
+### Listener scripts
 To register a new listener script you can create a new javascript file like this:
 
 ```javascript
