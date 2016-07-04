@@ -1,4 +1,3 @@
-### Configuration file
 The configuration is loaded from `/etc/pglistend/config.yml` file which looks like this: 
 
 ```yml
