@@ -61,4 +61,6 @@ Now go back to the terminal where we're checking logs, it should show the follow
 
 image
 
-To ensure our view is refreshed you may now run `SELECT * FROM vw_users_m` once again it should show you the latest data. You can try `UPDATE` and `DELETE` operations on the data as well, and the view should still be refreshed automatically since we have setup our script in that way.
+To ensure our view is refreshed you may now run `SELECT * FROM vw_users_m` once again it should show you the latest data. 
+
+Also, you can try now `UPDATE` and `DELETE` operations, and the view should still be refreshed automatically since we have setup our script to take care of that.
