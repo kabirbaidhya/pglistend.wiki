@@ -19,7 +19,7 @@ INSERT INTO users(name, email) VALUES('New User 2', 'newuser2@gmail.com');
 
 If you now run `SELECT * FROM vw_users_m` you'll notice that it doens't show these two newly added rows. This is because it's a `MATERIALIZED VIEW`, and in order for it to show the latest data it has to be refreshed once any data has changed in the master table. 
 
-Now as we have setup LISTEN/NOTIFY thing with pglistend for this database in the previous tutorial we can do it pretty easily here. 
+As we have already setup LISTEN/NOTIFY thing with pglistend for this database in the previous tutorial we can do it pretty easily here. 
 
 We just have to fire the `REFRESH` command from the listener script callbacks we've registered for the channel we're listening to. 
 
