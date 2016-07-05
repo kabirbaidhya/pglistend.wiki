@@ -1,4 +1,4 @@
-**Note:** Check the [basic tutorial](https://github.com/kabirbaidhya/pglistend/wiki/Tutorial) first if you haven't already. 
+**Note:** Check the [basic tutorial](https://github.com/kabirbaidhya/pglistend/wiki/Tutorial:-Basics) first if you haven't already. 
 
 ### Running custom SQL commands
 If you want to trigger some custom actions for example: REFRESH MATERIALIZED VIEWS, invalidate cache data etc by executing SQL on receiving `NOTIFY` from postgres you can do it pretty easily using handler functions. 
