@@ -167,4 +167,4 @@ And you should see additional entries have been logged for the received notifica
 
 Right now we're just testing this service by reading the logs but you may perform any actions in the listener scripts on receiving notifications from postgres.
 
-This was just a basic tutorial that would help you get started with this. More sophisticated tutorial with an example project using Node & socket.io for real time notification is coming soon. 
+Read more about [performing custom actions](https://github.com/kabirbaidhya/pglistend/wiki/Tutorial:-Custom-actions) using the listener scripts.
