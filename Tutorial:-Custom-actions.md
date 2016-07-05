@@ -57,9 +57,9 @@ And from a new terminal session try adding more data to the `users` table.
 INSERT INTO users(name, email) VALUES('New User 3', 'newuser3@gmail.com');
 ```
 
-Now go back to the terminal where we're checking logs, it should show the following new log entries now: 
+Now go back to the terminal where we're checking logs, it should show the following new log entries: 
 
-image
+![Logs](https://github.com/kabirbaidhya/pglistend/blob/master/misc/wiki/refresh-materialized-view.png)
 
 To ensure our view is refreshed you may now run `SELECT * FROM vw_users_m` once again it should show you the latest data. 
 
