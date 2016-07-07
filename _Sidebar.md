@@ -1,4 +1,4 @@
-### Getting Started
+# pglistend
 * [Configuration](https://github.com/kabirbaidhya/pglistend/wiki/Configuration)
 
 ### Tutorials
