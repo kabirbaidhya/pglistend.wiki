@@ -33,7 +33,7 @@ module.exports = {
         this.log('Trying to refresh the materialize view');
         
         // Execute the query
-        this.db.query('REFRESH MATERIALIZED VIEW vw_users_m')
+        this.query('REFRESH MATERIALIZED VIEW vw_users_m')
             .then(() => this.log('Finished refreshing the materialized view'));
     }
 };
