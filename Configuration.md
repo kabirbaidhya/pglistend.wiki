@@ -31,13 +31,16 @@ module.exports = {
     // Register a handler function on a channel that should be triggered
     // whenever any notification is received on that channel from 
     // postgres using `NOTIFY`.
-    'channel_1': function(payload) {
-        // Do something
-    },
-
-    'channel_2': function(payload) {
-        // Do something else
-    }
+    
+    return {
+        'channel_1': function(payload) {
+            // Do something
+        },
+    
+        'channel_2': function(payload) {
+            // Do something else
+        }
+    };
 };
 ```
 Now you need to add this entry in the config yml file under the `scripts` like this: 
