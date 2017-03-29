@@ -1,5 +1,6 @@
 ### Getting Started
 * [Configuration](https://github.com/kabirbaidhya/pglistend/wiki/Configuration)
+* [Setting up channels](https://github.com/kabirbaidhya/pglistend/wiki/Set-up-channels)
 
 ### Tutorials
 * [Basic Usage](https://github.com/kabirbaidhya/pglistend/wiki/Tutorial:-Basics)
