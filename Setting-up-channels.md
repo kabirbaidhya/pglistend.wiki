@@ -45,7 +45,7 @@ Options could be
 
 [Click here](https://lodash.com/docs#throttle) for more details about the throttle.
 
-The REFRESH query is executed in the following order.
+The` REFRESH` query is executed in the following order.
 * `vw_users_m`: The first request is executed and waits for 3 seconds to execute another request. Any other requests within that 3 seconds will not be executed. After 3 seconds, the next first request will be executed. In this case, `leading = true` and `trailing = false`.
 * `vw_search_m`: It waits for 3 seconds after the first request and the last request within that time interval is executed. In this case, `leading = false` and `trailing = true`.
 * `vw_persons_m`: For every `notify` request, the query is executed. 
