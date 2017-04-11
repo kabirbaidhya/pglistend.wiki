@@ -1,4 +1,4 @@
-**Note:** Check the [configuration](https://github.com/sanjeevkpandit/pglistend/wiki/Configuration) first if you haven't already.
+**Note:** Check the [configuration](https://github.com/kabirbaidhya/pglistend/wiki/Configuration) first if you haven't already.
 
 ## Sample listener script file
 
