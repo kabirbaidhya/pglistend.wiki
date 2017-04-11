@@ -2,21 +2,47 @@ The configuration is loaded from `/etc/pglistend/config.yml` file which looks li
 
 ```yml
 # postgresql connection
+default:
+    connection:
+        host: localhost
+        user: 'YOUR_USERNAME'
+        database: 'DATABASE'
+        password: 'PASSWORD'
+        port: 5432
+        max: 10,
+        idleTimeoutMillis: 10000
+
+connections:
+    - /path/to/pglistend-db.yml
+    - /path/to/another/pglistend-db.yml
+```
+
+* **default** is the default connection.
+* **connections** is the list of configuration files.
+* **connection** parameters refer to the database connection parameters
+
+A sample connection file `pglistend-db.yml`:
+```yml
+# postgresql connection
 connection:
-    user: 'YOUR_USERNAME'
-    database: 'DATABASE'
+    user: 'USERNAME'
+    database: 'DATABASE_NAME'
     password: 'PASSWORD'
     port: 5432
-    max: 10
+    max: 4
 
 # channels to LISTEN to
-channels: [CHANNEL_1, CHANNEL_2]
+channels:
+    - update
+    - insert
+    - delete
+    - news_update
+    - foo
 
-# list of listener scripts (javascript)
+# scripts
 scripts:
-    - /etc/pglistend/listener.js
-#   You can add other scripts
-#    - path/to/another/listener.js
+    - /path/to/test_project/listener-script.js
+    - /path/to/another/test_project/listener-script.js
 ```
 
 * **connection** parameters refer to the database connection parameters
@@ -31,26 +57,27 @@ module.exports = {
     // Register a handler function on a channel that should be triggered
     // whenever any notification is received on that channel from 
     // postgres using `NOTIFY`.
-    
-    return {
-        'channel_1': function(payload) {
-            // Do something
-        },
-    
-        'channel_2': function(payload) {
-            // Do something else
-        }
-    };
+    const {throttle, log, query} = h;
+
+    'channel_1': function(payload) {
+        // Do something
+    },
+
+    'channel_2': function(payload) {
+        // Do something else
+    },
+
+    'channel_3': throttle((payload) => {
+        // Do something
+    }, 3000),
+
+    'channel_4': throttle((payload) => {
+        // Do something
+    }, 3000, { 'leading': false, 'trailing': true })
 };
 ```
-Now you need to add this entry in the config yml file under the `scripts` like this: 
 
-```yml
-# list of listener scripts (javascript)
-scripts:
-    - /etc/pglistend/listener.js
-    - path/to/new/listener-script.js
-```
+[Click here](https://github.com/kabirbaidhya/pglistend/wiki/Listener-scripts) to know more about setting up scripts.
 
 **NOTE: Every time you alter the configuration you need to reload the daemon using:**
 
